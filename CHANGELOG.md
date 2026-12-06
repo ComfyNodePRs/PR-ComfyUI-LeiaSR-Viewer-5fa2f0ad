@@ -3,6 +3,13 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The `half_resolution` toggle is now shown as a **format** switch reading `full` / `half`, placed right under `layout`. Saved workflows keep working, because the stored input name and values are unchanged.
+- Example workflow notes now say to use `format`, and that viewer key changes are included in the saved output.
+
 ## [1.0.0] - 2026-12-05
 
 First release.
@@ -22,4 +29,5 @@ First release.
 - Five example workflows: stereo image, 2D + depth (Depth Anything V2), 2D + depth (Depth Anything V3), stereo video, and 2D video to depth video.
 - Install guide, user guide, `requirements.txt` and MIT license.
 
+[Unreleased]: https://github.com/slowque-stack/ComfyUI-LeiaSR-Viewer/compare/v1.0.0...main
 [1.0.0]: https://github.com/slowque-stack/ComfyUI-LeiaSR-Viewer/releases/tag/v1.0.0

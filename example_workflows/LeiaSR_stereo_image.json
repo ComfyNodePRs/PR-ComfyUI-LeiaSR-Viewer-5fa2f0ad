@@ -129,7 +129,7 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "Stereo image on the 3D display.\n\nLoad a side-by-side stereo picture (left eye | right eye) and run. For top-bottom or crossed pictures change 'layout'; for squeezed half-SBS enable 'half_resolution'. Or connect separate left/right images to 'image' and 'right'.\n\nViewer keys: Esc close | F11 fullscreen/window | S swap eyes | Left/Right convergence | Up/Down depth strength | PgUp/PgDn depth focus | F fit | Space pause | , . step | [ ] seek | Home | M mute\n\nThe Save node writes the full side-by-side L|R result (convergence, swap and synthesized views applied; changes made with viewer keys are not included) to output/stereo. Disconnect it to only view."
+        "Stereo image on the 3D display.\n\nLoad a side-by-side stereo picture (left eye | right eye) and run. For top-bottom or crossed pictures change 'layout'; for squeezed half-SBS set 'format' to half. Or connect separate left/right images to 'image' and 'right'.\n\nViewer keys: Esc close | F11 fullscreen/window | S swap eyes | Left/Right convergence | Up/Down depth strength | PgUp/PgDn depth focus | F fit | Space pause | , . step | [ ] seek | Home | M mute\n\nThe Save node writes the full side-by-side L|R result (convergence, swap, synthesized views and viewer key changes applied) to output/stereo. Disconnect it to only view."
       ],
       "color": "#432",
       "bgcolor": "#653"

@@ -45,7 +45,7 @@ The node picks the mode from what is connected.
   - `side-by-side (L|R)`: left view on the left. Most common.
   - `side-by-side crossed (R|L)`: for cross-eyed pictures.
   - `top-bottom (L over R)` / `bottom-top (R over L)`.
-- **Half-SBS / half-TB** (each view squeezed to half width or height, common in 3D movies): enable `half_resolution`.
+- **Half-SBS / half-TB** (each view squeezed to half width or height, common in 3D movies): set `format` to `half`. Full-size pairs use `full` (the default).
 - **Separate views:** connect the left view to `image` and the right view to `right`. `layout` is ignored.
 - **Image batches** play as a slideshow / animation at `fps`. Set `fps` to 0 to step through frames by hand with `,` and `.`.
 
@@ -65,7 +65,7 @@ Depth settings:
 
 ### Video
 
-- Connect a `VIDEO` (e.g. from **Load Video**) to `video`. `layout` and `half_resolution` apply to its frames, so it works for SBS/TB 3D movies and for packed `image|depth` videos.
+- Connect a `VIDEO` (e.g. from **Load Video**) to `video`. `layout` and `format` apply to its frames, so it works for SBS/TB 3D movies and for packed `image|depth` videos.
 - The viewer streams the file itself, at the file's own frame rate, and loops it. Long or 4K videos don't have to fit in memory.
 - The first audio track plays on the default Windows sound device, and the picture follows the audio clock. Set the level with `volume`.
 - Videos that were trimmed or generated inside ComfyUI are first written to a temp file, which is removed when the viewer moves on.
@@ -76,7 +76,7 @@ Depth settings:
 | Setting | What it does |
 |---|---|
 | `layout` | How the two views (or image + depth) are arranged in the input. |
-| `half_resolution` | The input is squeezed half-SBS/half-TB; restores the aspect ratio. |
+| `format` | `full`: each view at full size. `half`: each view squeezed to half width/height (half-SBS/half-TB); restores the aspect ratio. |
 | `fit` | `contain` shows the whole picture (bars if needed), `cover` fills the window (crops), `stretch` fills and distorts. |
 | `convergence` | Horizontal shift between the views, in display pixels. Positive brings the scene toward you; negative pushes it back. |
 | `swap_eyes` | Swaps left and right. Use it if the depth looks inside-out. |

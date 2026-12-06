@@ -291,7 +291,7 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "2D photo to 3D with Depth Anything V3 (giant). normalization_mode V2-Style gives white = near, as the viewer expects; keep invert_depth off. The viewer builds both eye views from the photo + depth on the GPU.\n\ndepth_strength = total depth in % of image width, depth_focus = which depth sits on the screen (lower = more pop-out). Tune live with Up/Down and PgUp/PgDn in the viewer.\n\nViewer keys: Esc close | F11 fullscreen/window | S swap eyes | Left/Right convergence | Up/Down depth strength | PgUp/PgDn depth focus | F fit | Space pause | , . step | [ ] seek | Home | M mute\n\nThe Save node writes the full side-by-side L|R result (convergence, swap and synthesized views applied; changes made with viewer keys are not included) to output/stereo. Disconnect it to only view."
+        "2D photo to 3D with Depth Anything V3 (giant). normalization_mode V2-Style gives white = near, as the viewer expects; keep invert_depth off. The viewer builds both eye views from the photo + depth on the GPU.\n\ndepth_strength = total depth in % of image width, depth_focus = which depth sits on the screen (lower = more pop-out). Tune live with Up/Down and PgUp/PgDn in the viewer.\n\nViewer keys: Esc close | F11 fullscreen/window | S swap eyes | Left/Right convergence | Up/Down depth strength | PgUp/PgDn depth focus | F fit | Space pause | , . step | [ ] seek | Home | M mute\n\nThe Save node writes the full side-by-side L|R result (convergence, swap, synthesized views and viewer key changes applied) to output/stereo. Disconnect it to only view."
       ],
       "color": "#432",
       "bgcolor": "#653"

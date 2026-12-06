@@ -43,7 +43,7 @@ Other inputs:
 
 | Input | |
 |---|---|
-| `half_resolution` | The pair is squeezed (half-SBS or half-TB). Restores the aspect ratio. |
+| `format` | `full` (default): each view at full size. `half`: each view squeezed to half width or height (half-SBS or half-TB); restores the aspect ratio. Saved in workflows as `half_resolution`. |
 | `fit` | contain / cover / stretch |
 | `convergence` | Horizontal disparity offset in display pixels. Positive values bring the scene forward. |
 | `swap_eyes` | Swaps the left and right views. |
@@ -56,7 +56,7 @@ Other inputs:
 
 Connect *Save Image* or *Save Video* to keep the result. Each output is only computed when something is connected to it.
 
-- `stereo_image`: full side-by-side L|R frames at the source resolution, with `half_resolution` restored to full width. Swap eyes and convergence are applied, and for 2D + depth the views are synthesized exactly as the viewer does it. With a video input, this output holds every frame in memory.
+- `stereo_image`: full side-by-side L|R frames at the source resolution, with half-format input restored to full width. Swap eyes and convergence are applied, and for 2D + depth the views are synthesized exactly as the viewer does it. With a video input, this output holds every frame in memory.
 - `stereo_video`: the same frames as a video. A video input is converted frame by frame into an H.264 file that keeps its frame rate and audio, so long videos don't fill memory. Image batches use `fps`.
 
 Adjustments made with the viewer keys (fit, convergence, swap, depth strength, depth focus) are included. Queue the workflow again after adjusting and the node re-runs with them. While the ComfyUI page is open, the node's widgets follow the viewer keys within about a second, so the workflow shows, and saves, the values in use. A value you type on the node is never overwritten and wins on the next run.

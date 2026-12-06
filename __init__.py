@@ -265,7 +265,8 @@ class LeiaSRStereoViewer(IO.ComfyNode):
             inputs=[
                 IO.Image.Input("image", optional=True, tooltip="Stereo image in the chosen layout; the left view when 'right' is connected; the 2D image when 'depth' is connected."),
                 IO.Combo.Input("layout", options=LAYOUTS, tooltip="Frame layout of 'image' or 'video'. Ignored when 'right' or 'depth' is connected."),
-                IO.Boolean.Input("half_resolution", default=False, tooltip="Pair is squeezed (half-SBS / half-TB); restores the aspect ratio."),
+                IO.Boolean.Input("half_resolution", display_name="format", default=False, label_on="half", label_off="full",
+                                 tooltip="full = each view at full size (full SBS/TB). half = each view squeezed to half width/height (half SBS/TB, common for 3D movies); restores the aspect ratio."),
                 IO.Combo.Input("fit", options=["contain", "cover", "stretch"]),
                 IO.Int.Input("convergence", default=0, min=-1000, max=1000, tooltip="Horizontal disparity offset in display pixels; positive brings the scene forward."),
                 IO.Boolean.Input("swap_eyes", default=False),
