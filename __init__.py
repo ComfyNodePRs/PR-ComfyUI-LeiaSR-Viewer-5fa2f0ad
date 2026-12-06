@@ -158,14 +158,16 @@ def _synth_eye(img, dep, sgn, k, focus, n=64):
 class _StereoRenderer:
     """Builds full side-by-side L|R frames as the viewer shows them, for the stereo outputs."""
 
-    def __init__(self, h, w, depth_mode, par, convergence, swap, depth_strength, depth_focus, depth_invert, fit, eye_size, even=False):
+    def __init__(self, h, w, depth_mode, par, convergence, swap, depth_strength, depth_focus, depth_invert, fit, eye_size, half_output, even=False):
         self.dev = comfy.model_management.get_torch_device()
         self.h, self.w = h, w
         oh, ow = round(h * par[1]), round(w * par[0])
-        self.size = (oh // 2 * 2, ow // 2 * 2) if even else (oh, ow)  # yuv420 needs even sizes
         cw, ch = eye_size
         s = cw / ow if fit == "stretch" else (min if fit == "contain" else max)(cw / ow, ch / oh)
         self.c = round(convergence / 2.0 / s)  # display pixels -> output pixels
+        if half_output:  # half-SBS: each eye squeezed to half width
+            ow, self.c = ow // 2, round(self.c / 2)
+        self.size = (oh // 2 * 2, ow // 2 * 2) if even else (oh, ow)  # yuv420 needs even sizes
         self.k = 0.5 * depth_strength / 100.0
         self.sgn = -1.0 if swap else 1.0
         self.depth_mode, self.focus, self.invert = depth_mode, depth_focus, depth_invert
@@ -265,8 +267,10 @@ class LeiaSRStereoViewer(IO.ComfyNode):
             inputs=[
                 IO.Image.Input("image", optional=True, tooltip="Stereo image in the chosen layout; the left view when 'right' is connected; the 2D image when 'depth' is connected."),
                 IO.Combo.Input("layout", options=LAYOUTS, tooltip="Frame layout of 'image' or 'video'. Ignored when 'right' or 'depth' is connected."),
-                IO.Boolean.Input("half_resolution", display_name="format", default=False, label_on="half", label_off="full",
-                                 tooltip="full = each view at full size (full SBS/TB). half = each view squeezed to half width/height (half SBS/TB, common for 3D movies); restores the aspect ratio."),
+                IO.Boolean.Input("half_resolution", display_name="input format", default=False, label_on="half", label_off="full",
+                                 tooltip="Format of 'image' or 'video'. full = each view at full size (full SBS/TB). half = each view squeezed to half width/height (half SBS/TB, common for 3D movies); restores the aspect ratio."),
+                IO.Boolean.Input("half_output", display_name="output format", default=False, label_on="half", label_off="full",
+                                 tooltip="Format of stereo_image and stereo_video. full = full side-by-side, each eye at full width. half = half side-by-side, each eye squeezed to half width (same frame size as one eye)."),
                 IO.Combo.Input("fit", options=["contain", "cover", "stretch"]),
                 IO.Int.Input("convergence", default=0, min=-1000, max=1000, tooltip="Horizontal disparity offset in display pixels; positive brings the scene forward."),
                 IO.Boolean.Input("swap_eyes", default=False),
@@ -282,7 +286,7 @@ class LeiaSRStereoViewer(IO.ComfyNode):
                 IO.Video.Input("video", optional=True, tooltip="Video in the chosen layout, streamed and looped by the viewer with its audio. Used instead of 'image'."),
             ],
             outputs=[
-                IO.Image.Output("stereo_image", tooltip="Full side-by-side L|R frames with swap, convergence and (for 2D + depth) the synthesized views applied, including changes made with the viewer keys."),
+                IO.Image.Output("stereo_image", tooltip="Side-by-side L|R frames in the chosen output format with swap, convergence and (for 2D + depth) the synthesized views applied, including changes made with the viewer keys."),
                 IO.Video.Output("stereo_video", tooltip="The same frames as a video: a video input keeps its frame rate and audio; image batches use 'fps'."),
             ],
             hidden=[IO.Hidden.prompt, IO.Hidden.unique_id],
@@ -302,7 +306,7 @@ class LeiaSRStereoViewer(IO.ComfyNode):
         return sorted(_key_changes(_ping()).items())  # a viewer key change re-runs the node so its outputs follow
 
     @classmethod
-    def execute(cls, layout, half_resolution, fit, convergence, swap_eyes, depth_strength, depth_focus, depth_invert,
+    def execute(cls, layout, half_resolution, half_output, fit, convergence, swap_eyes, depth_strength, depth_focus, depth_invert,
                 fps, volume, fullscreen, monitor, image=None, right=None, depth=None, video=None) -> IO.NodeOutput:
         node_opts = {"fit": fit, "convergence": convergence, "swap": swap_eyes, "depth_strength": depth_strength,
                      "depth_focus": depth_focus}
@@ -342,7 +346,7 @@ class LeiaSRStereoViewer(IO.ComfyNode):
             if not used:
                 return IO.NodeOutput(None, None, ui=ui)
 
-        render_args = (opts["convergence"], opts["swap"], opts["depth_strength"], opts["depth_focus"], depth_invert, opts["fit"], eye)
+        render_args = (opts["convergence"], opts["swap"], opts["depth_strength"], opts["depth_focus"], depth_invert, opts["fit"], eye, half_output)
         sbs = stereo_video = None
         if 0 in used:
             sbs = _stereo_images(a, b, _StereoRenderer(a.shape[1], a.shape[2], depth_mode, par, *render_args))

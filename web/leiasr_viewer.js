@@ -32,6 +32,15 @@ async function poll() {
 
 app.registerExtension({
     name: "LeiaSR.ViewerSync",
+    async beforeRegisterNodeDef(nodeType, nodeData) {
+        if (nodeData.name !== "LeiaSRStereoViewer") return;
+        // Workflows saved before 'output format' existed have 12 widget values; slot in its default (full) after 'input format'.
+        const configure = nodeType.prototype.configure;
+        nodeType.prototype.configure = function (info) {
+            if (info.widgets_values?.length === 12) info.widgets_values.splice(2, 0, false);
+            return configure.apply(this, arguments);
+        };
+    },
     setup() {
         setInterval(() => poll().catch(() => (last = null)), 1000);
     },

@@ -198,6 +198,7 @@
       "widgets_values": [
         "side-by-side (L|R)",
         false,
+        false,
         "contain",
         0,
         false,

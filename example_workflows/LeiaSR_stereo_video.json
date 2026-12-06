@@ -92,6 +92,7 @@
       "widgets_values": [
         "side-by-side (L|R)",
         false,
+        false,
         "contain",
         0,
         false,
@@ -124,7 +125,7 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "3D video with sound: the viewer streams the file at its own frame rate, loops it and plays its audio.\n\nSet 'layout' to match the video (SBS, top-bottom, or '2D + depth side-by-side' for image|depth videos); set 'format' to half for half-SBS/half-TB movies. 'volume' sets the audio level.\n\nViewer keys: Esc close | F11 fullscreen/window | S swap eyes | Left/Right convergence | Up/Down depth strength | PgUp/PgDn depth focus | F fit | Space pause | , . step | [ ] seek | Home | M mute\n\nThe Save node writes the full side-by-side L|R result (convergence, swap, synthesized views and viewer key changes applied) to output/stereo. Disconnect it to only view."
+        "3D video with sound: the viewer streams the file at its own frame rate, loops it and plays its audio.\n\nSet 'layout' to match the video (SBS, top-bottom, or '2D + depth side-by-side' for image|depth videos); set 'input format' to half for half-SBS/half-TB movies. 'volume' sets the audio level.\n\nViewer keys: Esc close | F11 fullscreen/window | S swap eyes | Left/Right convergence | Up/Down depth strength | PgUp/PgDn depth focus | F fit | Space pause | , . step | [ ] seek | Home | M mute\n\nThe Save node writes the full side-by-side L|R result (convergence, swap, synthesized views and viewer key changes applied) to output/stereo. Disconnect it to only view."
       ],
       "color": "#432",
       "bgcolor": "#653"

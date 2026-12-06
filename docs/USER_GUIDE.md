@@ -45,7 +45,7 @@ The node picks the mode from what is connected.
   - `side-by-side (L|R)`: left view on the left. Most common.
   - `side-by-side crossed (R|L)`: for cross-eyed pictures.
   - `top-bottom (L over R)` / `bottom-top (R over L)`.
-- **Half-SBS / half-TB** (each view squeezed to half width or height, common in 3D movies): set `format` to `half`. Full-size pairs use `full` (the default).
+- **Half-SBS / half-TB** (each view squeezed to half width or height, common in 3D movies): set `input format` to `half`. Full-size pairs use `full` (the default).
 - **Separate views:** connect the left view to `image` and the right view to `right`. `layout` is ignored.
 - **Image batches** play as a slideshow / animation at `fps`. Set `fps` to 0 to step through frames by hand with `,` and `.`.
 
@@ -65,7 +65,7 @@ Depth settings:
 
 ### Video
 
-- Connect a `VIDEO` (e.g. from **Load Video**) to `video`. `layout` and `format` apply to its frames, so it works for SBS/TB 3D movies and for packed `image|depth` videos.
+- Connect a `VIDEO` (e.g. from **Load Video**) to `video`. `layout` and `input format` apply to its frames, so it works for SBS/TB 3D movies and for packed `image|depth` videos.
 - The viewer streams the file itself, at the file's own frame rate, and loops it. Long or 4K videos don't have to fit in memory.
 - The first audio track plays on the default Windows sound device, and the picture follows the audio clock. Set the level with `volume`.
 - Videos that were trimmed or generated inside ComfyUI are first written to a temp file, which is removed when the viewer moves on.
@@ -76,7 +76,8 @@ Depth settings:
 | Setting | What it does |
 |---|---|
 | `layout` | How the two views (or image + depth) are arranged in the input. |
-| `format` | `full`: each view at full size. `half`: each view squeezed to half width/height (half-SBS/half-TB); restores the aspect ratio. |
+| `input format` | Format of `image`/`video`. `full`: each view at full size. `half`: each view squeezed to half width/height (half-SBS/half-TB); restores the aspect ratio. |
+| `output format` | Format of the saved outputs. `full`: full side-by-side. `half`: half side-by-side, each eye squeezed to half width. |
 | `fit` | `contain` shows the whole picture (bars if needed), `cover` fills the window (crops), `stretch` fills and distorts. |
 | `convergence` | Horizontal shift between the views, in display pixels. Positive brings the scene toward you; negative pushes it back. |
 | `swap_eyes` | Swaps left and right. Use it if the depth looks inside-out. |
@@ -124,7 +125,7 @@ The node has two outputs. Each is only computed when something is connected to i
 
 | Output | Contents | Connect to |
 |---|---|---|
-| `stereo_image` | Full-resolution side-by-side L\|R frames (`IMAGE`). Half-SBS input is restored to full width. | **Save Image** |
+| `stereo_image` | Side-by-side L\|R frames (`IMAGE`). Half-SBS input is restored to full width; `output format` = `half` squeezes each eye to half width. | **Save Image** |
 | `stereo_video` | The same as a video (`VIDEO`), H.264. A video input keeps its frame rate and audio and is converted frame by frame, so long videos don't fill memory. Image batches use `fps`. | **Save Video** |
 
 What is applied: swap eyes and convergence, plus the synthesized eye views for 2D + depth (identical to what the viewer shows), including all adjustments made with the viewer keys.
