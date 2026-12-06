@@ -66,3 +66,7 @@ In `example_workflows/` (ComfyUI: *Workflow → Browse Templates → ComfyUI-Lei
 `Esc`/`Q` close · `F11` fullscreen ↔ window · `S` swap eyes · `←`/`→` convergence (hold `Shift` for ×5) · `0` reset convergence · `↑`/`↓` depth strength (±0.1, `Shift` ±1) · `PgUp`/`PgDn` depth focus · `F` cycle fit · `Space` pause · `,`/`.` step frame · `[`/`]` seek video ±10 s · `Home` restart video · `M` mute
 
 The viewer runs as a separate process (`sr_viewer.py`), so a runtime or driver fault can't crash ComfyUI. Its log is written to `%TEMP%\comfyui_leiasr_viewer.log`. You can also run it on its own: `python sr_viewer.py --image sbs.png`, `python sr_viewer.py --image photo.png --depth depth.png`, or `python sr_viewer.py --video movie_sbs.mp4 --layout sbs` (`sbs`, `sbs_rl`, `tb`, `bt`, `depth`).
+
+## License
+
+[MIT](LICENSE). The LeiaSR runtime itself is Leia Inc.'s software and is not included here; it is installed separately under its own license.
