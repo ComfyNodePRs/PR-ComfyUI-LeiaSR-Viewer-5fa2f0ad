@@ -8,6 +8,12 @@ The node **LeiaSR 3D Display Viewer** (category `image/stereo`) opens a viewer o
 
 *The `LeiaSR_2D_plus_depth` example: a photo and its Depth Anything V2 depth map go into the viewer, which shows them in 3D on the monitor and outputs the side-by-side stereo pair for Save Image.*
 
+![The viewer window on a Samsung Odyssey 3D, captured from the screen](docs/images/viewer_window.png)
+
+*The viewer as a window on the 3D monitor, showing the sample test pattern. This is a raw screen capture, so it shows the interlaced picture sent to the lenticular lens, not the 3D effect: the "screen" circle has no disparity and looks sharp, while "behind" and "front" appear doubled. Close up (below, 3× enlarged), the two eye views are woven together in fine slanted stripes that follow the lens and your tracked eye position.*
+
+![Close-up of the interlaced eye views at the edge of the "front" circle](docs/images/viewer_weave_detail.png)
+
 **Docs:** [Install Guide](docs/INSTALL.md) · [User Guide](docs/USER_GUIDE.md)
 
 ## Quick install
