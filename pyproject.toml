@@ -20,5 +20,5 @@ Documentation = "https://github.com/slowque-stack/ComfyUI-LeiaSR-Viewer/blob/mai
 "Bug Tracker" = "https://github.com/slowque-stack/ComfyUI-LeiaSR-Viewer/issues"
 
 [tool.comfy]
-PublisherId = "slowque-stack"
+PublisherId = "slowque"
 DisplayName = "LeiaSR 3D Display Viewer"
