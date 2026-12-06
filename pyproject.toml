@@ -1,0 +1,24 @@
+[project]
+name = "comfyui-leiasr-viewer"
+description = "Glasses-free 3D viewer node for LeiaSR lenticular monitors (Samsung Odyssey 3D G90XF): stereo pairs, 2D + depth and video, with eye-tracked weaving and saveable stereo output."
+version = "1.1.0"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "av>=14.0",
+    "numpy>=1.25",
+    "opencv-python-headless>=4.8",
+    "PyOpenGL>=3.1.7",
+]
+classifiers = [
+    "Operating System :: Microsoft :: Windows",
+]
+
+[project.urls]
+Repository = "https://github.com/slowque-stack/ComfyUI-LeiaSR-Viewer"
+Documentation = "https://github.com/slowque-stack/ComfyUI-LeiaSR-Viewer/blob/main/docs/USER_GUIDE.md"
+"Bug Tracker" = "https://github.com/slowque-stack/ComfyUI-LeiaSR-Viewer/issues"
+
+[tool.comfy]
+PublisherId = "slowque-stack"
+DisplayName = "LeiaSR 3D Display Viewer"
