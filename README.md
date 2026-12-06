@@ -4,6 +4,10 @@ Shows stereo images and videos, or a 2D image plus a depth map, from ComfyUI in 
 
 The node **LeiaSR 3D Display Viewer** (category `image/stereo`) opens a viewer on the display. The installed LeiaSR runtime's eye-tracked weaver interlaces the two eye views every frame. Running the node again replaces the image in the open viewer.
 
+![2D photo + Depth Anything V2 depth map into the LeiaSR viewer, saving the side-by-side result](docs/images/workflow_2d_plus_depth.png)
+
+*The `LeiaSR_2D_plus_depth` example: a photo and its Depth Anything V2 depth map go into the viewer, which shows them in 3D on the monitor and outputs the side-by-side stereo pair for Save Image.*
+
 **Docs:** [Install Guide](docs/INSTALL.md) · [User Guide](docs/USER_GUIDE.md)
 
 ## Quick install
