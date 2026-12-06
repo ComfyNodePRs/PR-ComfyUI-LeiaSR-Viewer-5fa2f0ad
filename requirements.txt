@@ -1,0 +1,8 @@
+# ComfyUI LeiaSR 3D Display Viewer
+# torch, aiohttp and typing_extensions come with ComfyUI itself.
+# ComfyUI portable already ships all of these; installing this file is only needed
+# for a plain (venv / manual) ComfyUI install.
+av>=14.0
+numpy>=1.25
+opencv-python-headless>=4.8
+PyOpenGL>=3.1.7

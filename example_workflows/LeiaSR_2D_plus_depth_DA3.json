@@ -1,0 +1,391 @@
+{
+  "id": "81825728-ec68-4338-9b71-eb32d7bf1eca",
+  "revision": 0,
+  "last_node_id": 7,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        120
+      ],
+      "size": [
+        340,
+        380
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2,
+            3
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "leiasr_sample_photo.png",
+        "image"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "DownloadAndLoadDepthAnythingV3Model",
+      "pos": [
+        40,
+        540
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "da3_model",
+          "type": "DA3MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DownloadAndLoadDepthAnythingV3Model"
+      },
+      "widgets_values": [
+        "da3_giant.safetensors",
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "DepthAnything_V3",
+      "pos": [
+        420,
+        120
+      ],
+      "size": [
+        300,
+        280
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "da3_model",
+          "type": "DA3MODEL",
+          "link": 1
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "camera_params",
+          "type": "CAMERA_PARAMS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth",
+          "type": "IMAGE",
+          "links": [
+            4,
+            5
+          ]
+        },
+        {
+          "name": "confidence",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "resized_rgb_image",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "ray_origin",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "ray_direction",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "extrinsics_json",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "intrinsics_json",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "sky_mask",
+          "type": "MASK",
+          "links": []
+        },
+        {
+          "name": "extrinsics",
+          "type": "EXTRINSICS",
+          "links": []
+        },
+        {
+          "name": "intrinsics",
+          "type": "INTRINSICS",
+          "links": []
+        },
+        {
+          "name": "gaussian_ply_path",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DepthAnything_V3"
+      },
+      "widgets_values": [
+        "V2-Style",
+        "resize",
+        false,
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "type": "PreviewImage",
+      "pos": [
+        420,
+        440
+      ],
+      "size": [
+        300,
+        260
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 5,
+      "type": "LeiaSRStereoViewer",
+      "pos": [
+        760,
+        120
+      ],
+      "size": [
+        340,
+        520
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "right",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "depth",
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stereo_image",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "stereo_video",
+          "type": "VIDEO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LeiaSRStereoViewer"
+      },
+      "widgets_values": [
+        "side-by-side (L|R)",
+        false,
+        "contain",
+        0,
+        false,
+        3.0,
+        0.5,
+        false,
+        12.0,
+        100,
+        false,
+        -1
+      ]
+    },
+    {
+      "id": 6,
+      "type": "Note",
+      "pos": [
+        40,
+        740
+      ],
+      "size": [
+        1060,
+        150
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "2D photo to 3D with Depth Anything V3 (giant). normalization_mode V2-Style gives white = near, as the viewer expects; keep invert_depth off. The viewer builds both eye views from the photo + depth on the GPU.\n\ndepth_strength = total depth in % of image width, depth_focus = which depth sits on the screen (lower = more pop-out). Tune live with Up/Down and PgUp/PgDn in the viewer.\n\nViewer keys: Esc close | F11 fullscreen/window | S swap eyes | Left/Right convergence | Up/Down depth strength | PgUp/PgDn depth focus | F fit | Space pause | , . step | [ ] seek | Home | M mute\n\nThe Save node writes the full side-by-side L|R result (convergence, swap and synthesized views applied; changes made with viewer keys are not included) to output/stereo. Disconnect it to only view."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 7,
+      "type": "SaveImage",
+      "pos": [
+        1140,
+        120
+      ],
+      "size": [
+        400,
+        300
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "stereo/LeiaSR_2D_plus_depth_DA3"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "DA3MODEL"
+    ],
+    [
+      2,
+      1,
+      0,
+      3,
+      1,
+      "IMAGE"
+    ],
+    [
+      3,
+      1,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      3,
+      0,
+      5,
+      2,
+      "IMAGE"
+    ],
+    [
+      5,
+      3,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      5,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.0,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  "version": 0.4
+}
