@@ -1,5 +1,7 @@
 # ComfyUI LeiaSR 3D Display Viewer
 
+[![Comfy Registry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.comfy.org%2Fnodes%2Fcomfyui-leiasr-viewer&query=%24.downloads&label=Comfy%20Registry&suffix=%20installs&color=blue)](https://registry.comfy.org/nodes/comfyui-leiasr-viewer)
+
 Shows stereo images and videos, or a 2D image plus a depth map, from ComfyUI in glasses-free 3D on a LeiaSR (Simulated Reality) lenticular monitor, such as the Samsung Odyssey 3D (G90XF).
 
 The node **LeiaSR 3D Display Viewer** (category `image/stereo`) opens a viewer on the display. The installed LeiaSR runtime's eye-tracked weaver interlaces the two eye views every frame. Running the node again replaces the image in the open viewer.
